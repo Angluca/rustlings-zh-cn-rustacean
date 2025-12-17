@@ -7,11 +7,6 @@ struct Point {
 #[derive(Debug)]
 enum Message {
     // TODO: 定义下面所使用的不同变体(variants)。
-    Resize {width: i32, height: i32},
-    Move (Point),
-    Echo (String),
-    ChangeColor (u8, u8, u8),
-    Quit
 }
 
 impl Message {

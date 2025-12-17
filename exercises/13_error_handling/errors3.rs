@@ -13,7 +13,7 @@ fn total_cost(item_quantity: &str) -> Result<i32, ParseIntError> {
 }
 
 // TODO: 通过更改 `main` 函数的签名和函数体来修复编译器错误。
-fn main() -> Result<(), ParseIntError> {
+fn main() {
     let mut tokens = 100;
     let pretend_user_input = "8";
 
@@ -26,5 +26,4 @@ fn main() -> Result<(), ParseIntError> {
         tokens -= cost;
         println!("You now have {tokens} tokens.");
     }
-    Ok(())
 }

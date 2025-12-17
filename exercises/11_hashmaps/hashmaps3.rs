@@ -13,9 +13,9 @@ struct TeamScores {
     goals_conceded: u8,
 }
 
-fn build_scores_table(results: &str) -> HashMap<String, TeamScores> {
+fn build_scores_table(results: &str) -> HashMap<&str, TeamScores> {
     // 球队的名称是键，与之关联的结构体是值。
-    let mut scores = HashMap::<String, TeamScores>::new();
+    let mut scores = HashMap::<&str, TeamScores>::new();
 
     for line in results.lines() {
         let mut split_iterator = line.split(',');
@@ -25,18 +25,6 @@ fn build_scores_table(results: &str) -> HashMap<String, TeamScores> {
         let team_1_score: u8 = split_iterator.next().unwrap().parse().unwrap();
         let team_2_score: u8 = split_iterator.next().unwrap().parse().unwrap();
 
-        let team1 = scores.entry(team_1_name.to_string()).or_insert(TeamScores{
-            goals_scored: 0,
-            goals_conceded: 0
-        });
-        team1.goals_scored += team_1_score;
-        team1.goals_conceded += team_2_score;
-        let team2 = scores.entry(team_2_name.to_string()).or_insert(TeamScores{
-            goals_scored: 0,
-            goals_conceded: 0
-        });
-        team2.goals_scored += team_2_score;
-        team2.goals_conceded += team_1_score;
         // TODO: 使用提取出的详细信息来填充比分表。
         // 切记，球队1的进球数将是球队2的失球数。同样，球队2的进球数将是球队1的失球数。
     }

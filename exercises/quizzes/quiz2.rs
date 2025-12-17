@@ -16,7 +16,7 @@
 // 确定的情况如下:
 // - 输入将会是一个由长度为2的元组构成的动态数组，
 //   其中第一个元素是字符串，第二个元素是命令。
-// - 输出元素将会是一个字符串数组。
+// - 输出元素将会是一个字符串数组。 
 
 enum Command {
     Uppercase,
@@ -29,32 +29,6 @@ mod my_module {
 
     // TODO: 按照上述要求实现该函数。
     // pub fn transformer(input: ???) -> ??? { ??? }
-    pub fn transformer(input: &Vec<(String, Command)>) -> Vec<String> {
-        let mut ret = Vec::<String>::new();
-        for v in input {
-            match v.1 {
-                Command::Uppercase => {
-                    let s = v.0.to_uppercase();
-                    ret.push(s);
-                },
-                Command::Trim => {
-                    let s = v.0.trim_start().trim_end().to_string();
-                    ret.push(s);
-                },
-                Command::Append(size) => {
-                    let mut s = v.0.clone();
-                    (0..size).for_each(|_| {
-                        s += "bar"
-                    });
-                    //for _ in 0..size {
-                        //s += "bar";
-                    //}
-                    ret.push(s);
-                }
-            }
-        }
-        ret
-    }
 }
 
 fn main() {
@@ -66,7 +40,6 @@ mod tests {
     // TODO: 我们需要引入什么才能使 `transformer` 在作用域内可用呢?
     // use ???;
     use super::Command;
-    use crate::my_module::transformer;
 
     #[test]
     fn it_works() {
@@ -76,20 +49,10 @@ mod tests {
             ("foo".to_string(), Command::Append(1)),
             ("bar".to_string(), Command::Append(5)),
         ];
-        let output = transformer(&input);
-        let output2 = transformer(&input);
+        let output = transformer(input);
 
         assert_eq!(
             output,
-            [
-                "HELLO",
-                "all roads lead to rome!",
-                "foobar",
-                "barbarbarbarbarbar",
-            ]
-        );
-        assert_eq!(
-            output2,
             [
                 "HELLO",
                 "all roads lead to rome!",

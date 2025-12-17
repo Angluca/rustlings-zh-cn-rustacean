@@ -12,7 +12,7 @@
 // 因此，我们需要使用`Arc`(Atomic Reference Counting, 原子引用计数智能指针)。
 //
 // 不要被线程是如何生成(spawn)和汇合(join)这些内容分散注意力。
-// 我们将在后续关于线程的练习中再进行这方面的练习。
+// 我们将在后续关于线程的练习中再进行这方面的练习。 
 
 // 不要修改下面几行的代码。
 #![forbid(unused_imports)]
@@ -23,14 +23,12 @@ fn main() {
 
     // TODO: 使用`Arc`(原子引用计数智能指针)来定义`shared_numbers`。
     // let shared_numbers = ???;
-    let shared_numbers = Arc::new(numbers);
 
     let mut join_handles = Vec::new();
 
     for offset in 0..8 {
         // TODO: 使用 `shared_numbers` 来定义 `child_numbers`。
         // let child_numbers = ???;
-        let child_numbers = Arc::clone(&shared_numbers);
 
         let handle = thread::spawn(move || {
             let sum: u32 = child_numbers.iter().filter(|&&n| n % 8 == offset).sum();
@@ -40,8 +38,7 @@ fn main() {
         join_handles.push(handle);
     }
 
-    //for handle in join_handles.into_iter() {
-        //handle.join().unwrap();
-    //}
-    join_handles.into_iter().for_each(|v| v.join().unwrap());
+    for handle in join_handles.into_iter() {
+        handle.join().unwrap();
+    }
 }

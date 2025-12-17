@@ -1,26 +1,25 @@
 // `AsRef` 和 `AsMut` 允许进行低成本的引用到引用的转换。
-// 分别在 https://doc.rust-lang.org/std/convert/trait.AsRef.html
-// 和 https://doc.rust-lang.org/std/convert/trait.AsMut.html
-// 阅读更多关于它们的内容。
+// 分别在 https://doc.rust-lang.org/std/convert/trait.AsRef.html 
+// 和 https://doc.rust-lang.org/std/convert/trait.AsMut.html 
+// 阅读更多关于它们的内容。 
 
 // 获取给定参数中的字节数(bytes, 而非字符数)
 // (`.len()` 方法返回的是字符串中的字节数)。
 // TODO: 适当地添加 `AsRef` 特征作为特征约束(trait bound)。
-fn byte_counter<T: AsRef<str>>(arg: T) -> usize {
+fn byte_counter<T>(arg: T) -> usize {
     arg.as_ref().len()
 }
 
 // 获取给定参数中的字符数(而非字节数)。
 // TODO: 适当地添加 `AsRef` 特性作为特征约束。
-fn char_counter<T: AsRef<str>>(arg: T) -> usize {
+fn char_counter<T>(arg: T) -> usize {
     arg.as_ref().chars().count()
 }
 
 // 使用 `as_mut()` 并对一个数字进行求平方操作。
 // TODO: 添加特征约束。
-fn num_sq<T: AsMut<u32>>(arg: &mut T) {
+fn num_sq<T>(arg: &mut T) {
     // TODO: 实现函数体
-    *arg.as_mut() = arg.as_mut().pow(2);
 }
 
 fn main() {

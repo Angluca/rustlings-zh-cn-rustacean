@@ -1,9 +1,9 @@
 // TODO: 修复此函数上的编译器错误。
 fn picky_eater(food: &str) -> &str {
-    match food {
-        "草莓" => "美味!",
-        "土豆" => "还行吧",
-        _ => "不吃"
+    if food == "草莓" {
+        "美味!"
+    } else {
+        1
     }
 }
 

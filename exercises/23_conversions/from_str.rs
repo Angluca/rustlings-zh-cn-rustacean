@@ -33,30 +33,11 @@ enum ParsePersonError {
 // 3. 将分割操作得到的第一个元素用作姓名。
 // 4. 如果姓名为空，返回错误 `ParsePersonError::NoName`。
 // 5. 将分割操作得到的第二个元素解析为 `u8` 类型作为年龄。
-// 6. 如果年龄解析失败，返回错误 `ParsePersonError::ParseInt`。
+// 6. 如果年龄解析失败，返回错误 `ParsePersonError::ParseInt`。 
 impl FromStr for Person {
     type Err = ParsePersonError;
 
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        let sp: Vec<&str> = s.split(',').collect();
-        if sp.len() != 2 {
-            return Err(Self::Err::BadLen);
-        }
-        if sp[0].is_empty() {
-            return Err(Self::Err::NoName);
-        }
-        //let mut _age: u8;
-        //match sp[1].parse::<u8>() {
-            //Ok(n) => _age = n,
-            //Err(e) => return Err(Self::Err::ParseInt(e)),
-        //}
-        let _age = sp[1].parse::<u8>().map_err(Self::Err::ParseInt)?;
-        let person = Person {
-            name: sp[0].to_string(),
-            age: _age,
-        };
-        Ok(person)
-    }
+    fn from_str(s: &str) -> Result<Self, Self::Err> {}
 }
 
 fn main() {

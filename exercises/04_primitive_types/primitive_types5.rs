@@ -4,5 +4,5 @@ fn main() {
     // TODO: 在一条语句中解构 `cat` 元组，使得 `println` 语句能够正常工作。
     // let /* 此处为你的模式语句 */ = cat;
 
-    println!("{} 今年 {} 岁了", cat.0, cat.1);
+    println!("{name} 今年 {age} 岁了");
 }

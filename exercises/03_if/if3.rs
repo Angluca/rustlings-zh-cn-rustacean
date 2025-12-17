@@ -3,11 +3,11 @@ fn animal_habitat(animal: &str) -> &str {
     let identifier = if animal == "螃蟹" {
         1
     } else if animal == "地鼠" {
-        2
+        2.0
     } else if animal == "蟒蛇" {
         3
     } else {
-        6
+        "未知"
     };
 
     // 不要修改以下语句。

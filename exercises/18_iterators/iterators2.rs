@@ -6,8 +6,7 @@ fn capitalize_first(input: &str) -> String {
     let mut chars = input.chars();
     match chars.next() {
         None => String::new(),
-        Some(first) => first.to_uppercase().to_string() + chars.as_str()
-        //Some(first) => first.to_uppercase().collect::<String>() + chars.as_str()
+        Some(first) => todo!(),
     }
 }
 
@@ -15,14 +14,14 @@ fn capitalize_first(input: &str) -> String {
 // 并返回一个字符串动态数组。
 // ["hello", "world"] -> ["Hello", "World"]
 fn capitalize_words_vector(words: &[&str]) -> Vec<String> {
-    words.iter().map(|s| capitalize_first(s)).collect()
+    // ???
 }
 
 // TODO: 再次将 `capitalize_first` 函数应用于字符串切片的切片。
 // 并单独返回一个字符串。
 // ["hello", " ", "world"] -> "Hello World"
 fn capitalize_words_string(words: &[&str]) -> String {
-    capitalize_words_vector(words).join("")
+    // ???
 }
 
 fn main() {

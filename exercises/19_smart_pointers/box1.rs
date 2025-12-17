@@ -5,23 +5,23 @@
 //
 // 我们在本练习中要实现的递归类型是“构造列表(cons list)”，
 // 这是一种在函数式编程语言中常见的数据结构。
-// 构造列表中的每一项包含两个元素: 当前项的值以及下一项，最后一项是一个被称为`Nil`的值。
+// 构造列表中的每一项包含两个元素: 当前项的值以及下一项，最后一项是一个被称为`Nil`的值。 
 
 // TODO: 在枚举定义中使用`Box`，使得代码能够通过编译。
 #[derive(PartialEq, Debug)]
 enum List {
-    Cons(i32, Box<List>),
+    Cons(i32, List),
     Nil,
 }
 
 // TODO: 创建一个空的构造列表(cons list)。
 fn create_empty_list() -> List {
-    List::Nil
+    todo!()
 }
 
 // TODO: 创建一个非空的构造列表(cons list)。
 fn create_non_empty_list() -> List {
-    List::Cons(1, Box::new(List::Nil))
+    todo!()
 }
 
 fn main() {

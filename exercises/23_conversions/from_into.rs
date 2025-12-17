@@ -27,19 +27,9 @@ impl Default for Person {
 // 3. 将分割操作得到的第一个元素用作姓名。
 // 4. 如果姓名为空，返回 `Person` 的默认值。
 // 5. 将分割操作得到的第二个元素解析为 `u8` 类型作为年龄。
-// 6. 如果年龄解析失败，返回 `Person` 的默认值。
+// 6. 如果年龄解析失败，返回 `Person` 的默认值。 
 impl From<&str> for Person {
-    fn from(s: &str) -> Self {
-        let mut person = Person::default();
-        let sp: Vec<&str> = s.split(',').collect();
-        if sp.len() == 2 && !sp[0].is_empty() {
-            if let Ok(age) = sp[1].parse::<u8>() {
-                person.name = sp[0].to_string();
-                person.age = age;
-            }
-        }
-        person
-    }
+    fn from(s: &str) -> Self {}
 }
 
 fn main() {

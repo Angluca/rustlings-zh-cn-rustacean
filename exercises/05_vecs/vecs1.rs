@@ -5,7 +5,6 @@ fn array_and_vec() -> ([i32; 4], Vec<i32>) {
     // 使用 vector 宏。
     // let v = ???;
 
-    let v = vec![10, 20, 30, 40];
     (a, v)
 }
 

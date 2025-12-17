@@ -8,17 +8,17 @@
 // 并且需要能够打印这两种类型的成绩单！
 //
 // 请在 `ReportCard` 结构体以及其实现块(impl block)中进行必要的代码修改，
-// 使得除了支持数字成绩的成绩单之外，还能支持字母成绩的成绩单。
+// 使得除了支持数字成绩的成绩单之外，还能支持字母成绩的成绩单。 
 
 // TODO: 按照上述描述调整结构体。
-struct ReportCard<T> {
-    grade: T,
+struct ReportCard {
+    grade: f32,
     student_name: String,
     student_age: u8,
 }
 
 // TODO: 按照上述描述调整实现块(impl block)。
-impl<T: std::fmt::Display> ReportCard<T> {
+impl ReportCard {
     fn print(&self) -> String {
         format!(
             "{} ({}) - 取得的成绩为 {}",

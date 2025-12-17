@@ -11,11 +11,7 @@ impl PositiveNonzeroInteger {
     fn new(value: i64) -> Result<Self, CreationError> {
         // TODO: 此函数不应该总是返回 `Ok`.
         // 阅读下面的测试用例以明确应返回的内容。
-        match value {
-            x if x < 0 => Err(CreationError::Negative),
-            0 => Err(CreationError::Zero),
-            _ => Ok(Self(value as u64))
-        }
+        Ok(Self(value as u64))
     }
 }
 

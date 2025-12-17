@@ -44,16 +44,6 @@ impl State {
     }
 
     fn process(&mut self, message: Message) {
-        match message {
-            Message::Resize {width, height} => {
-                self.width = width;
-                self.height = height;
-            },
-            Message::Move (pt) => self.position = pt,
-            Message::Echo (s) => self.message = s,
-            Message::ChangeColor (r, g, b) => self.color = (r, g, b),
-            Message::Quit => self.quit = true
-        }
         // TODO: 创建一个match表达式，
         // 使用上面定义的方法处理不同的消息变体(message variants)。
     }
